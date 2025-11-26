@@ -11,10 +11,10 @@ client.on('connect', () => {
   console.log('Connected to MQTT broker');
   const payload = {
     mq2_raw: 154,
-    gas_status: 1,
+    gas_status:1,
     flame: 1,
     rain: 1,
-    lux: 4.17
+    lux: 100
   };
   client.publish('arduino/sensors', JSON.stringify(payload), {}, (err) => {
     if (err) console.error('Publish error:', err);

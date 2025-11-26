@@ -48,7 +48,7 @@ export default function PushSettings({ userId, darkMode }) {
         {['gas','flame','rain'].map(k => (
           <div key={k} className={`control-item flex items-center justify-between p-4 rounded-lg border ${darkMode ? 'bg-slate-700 border-slate-600' : 'bg-gray-50 border-gray-200'}`}>
             <div className="item-info flex items-center gap-3">
-              <span className={`inline-block w-6 text-xl ${k === 'gas' ? 'text-rose-500' : k === 'flame' ? 'text-yellow-400' : 'text-blue-400'}`}>{k === 'gas' ? '🧪' : k === 'flame' ? '🔥' : '🌧️'}</span>
+              <span className={`inline-block w-6 text-xl ${k === 'gas' ? 'text-rose-500' : k === 'flame' ? 'text-yellow-400' : 'text-blue-400'}`}>{k === 'gas' ? '💨' : k === 'flame' ? '🔥' : '🌧️'}</span>
               <div>
                 <h3 className={`font-medium ${darkMode ? 'text-slate-50' : 'text-slate-900'}`}>{k === 'gas' ? 'Gas' : k === 'flame' ? 'Api' : 'Hujan'}</h3>
                 <p className={`text-xs ${darkMode ? 'text-slate-200' : 'text-gray-500'}`}>Notifikasi saat {k === 'gas' ? 'gas berbahaya' : k === 'flame' ? 'api terdeteksi' : 'hujan terdeteksi'}</p>

@@ -56,9 +56,12 @@ if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
 
 // koneksi database
 mongoose
-  .connect("mongodb://127.0.0.1:27017/smart_home")
-  .then(() => console.log("MongoDB connected"))
-  .catch((err) => console.error(err));
+  .connect(process.env.MONGO_URI, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  })
+  .then(() => console.log("✅ MongoDB Atlas connected"))
+  .catch((err) => console.error("❌ MongoDB connection error:", err));
 
 // ===== MQTT Configuration =====
 const mqttClient = mqtt.connect("mqtts://48378e59b49d4cfeadc19503175e8732.s1.eu.hivemq.cloud", {
